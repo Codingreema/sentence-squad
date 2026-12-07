@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Squad — Learn to Write Great English Sentences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8f1; --ink:#3a3550; --muted:#8a85a0; --gold:#cb9b34; --gold-soft:#fbefd2;
+    --pink:#ff8fab; --pink-s:#ffe3ea; --mint:#4cc9a6; --mint-s:#dcf7ee;
+    --lav:#9b8cff; --lav-s:#ebe7ff; --sky:#5ab8f5; --sky-s:#def1fd; --peach:#ffb36b; --peach-s:#ffeedd;
+    --coral:var(--pink); --teal:var(--mint); --purple:var(--lav); --green:#3cb371; --navy:#3a3550;
+    --radius:28px; --shadow:0 8px 0 rgba(58,53,80,.06), 0 12px 30px rgba(58,53,80,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;
+    background-image:radial-gradient(#f3e6d6 1.5px,transparent 1.5px);background-size:26px 26px}
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15;margin:0 0 .35em}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:12px;z-index:50;padding:0 12px}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px;background:#fff;border-radius:999px;box-shadow:var(--shadow);padding:0 12px 0 22px;max-width:1040px;margin:12px auto 0}
+  .brand img{height:40px;display:block}
+  nav.links{display:flex;gap:4px}
+  nav.links a{color:var(--ink);text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px;transition:.2s}
+  nav.links a:hover{background:var(--gold-soft)}
+  nav.links a.active{background:var(--gold);color:#fff}
+  .stars{background:var(--gold-soft);color:#8a6416;font-weight:800;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--ink)}
+
+  .page{display:none;animation:pop .35s ease}
+  .page.show{display:block}
+  @keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+  section{padding:48px 0}
+  .center{text-align:center}
+  .eyebrow{display:inline-block;background:#fff;color:var(--gold);font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:12px}
+  .title{font-size:clamp(1.9rem,4vw,2.5rem)}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:520px;margin:0 auto}
+
+  /* Hero */
+  .hero{padding:56px 0 30px;text-align:center;position:relative}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--pink)}
+  .hero .lead{font-size:1.2rem}
+  .sentence{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px 0}
+  .chip{padding:10px 18px;border-radius:18px;font-weight:800;color:#fff;font-size:1.15rem;font-family:'Fredoka'}
+  .sentence .chip{animation:bob 3s ease-in-out infinite}
+  .sentence .chip:nth-child(2){animation-delay:.2s}.sentence .chip:nth-child(3){animation-delay:.4s}.sentence .chip:nth-child(4){animation-delay:.6s}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+  .c-who{background:var(--sky)}.c-do{background:var(--pink)}.c-what{background:var(--lav)}.c-where{background:var(--mint)}.c-end{background:var(--gold)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .btn{border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1.05rem;text-decoration:none;display:inline-flex;gap:8px;align-items:center;transition:transform .15s;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-navy{background:var(--lav);color:#fff}
+  .btn-soft,.btn-ghost{background:#fff;color:var(--ink)}
+
+  /* Cards */
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+  .card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative}
+  .agent{text-align:center;transition:transform .2s}
+  .agent:hover{transform:translateY(-6px) rotate(-1deg)}
+  .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:2.3rem;margin:0 auto 10px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+  .agent h3{font-size:1.15rem;margin:0}
+  .agent .role{display:none}
+  .agent p{color:var(--muted);font-size:.92rem;margin:.3em 0 0}
+
+  .steps .card{text-align:center;padding:26px 16px 18px}
+  .num{width:40px;height:40px;border-radius:14px;background:var(--c,var(--gold));color:#fff;font-family:'Fredoka';font-weight:700;display:grid;place-items:center;font-size:1.2rem;margin:0 auto 10px}
+  .steps h3{font-size:1.05rem}
+  .steps .hint{display:none}
+  .ex{background:var(--bg);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+  .good{color:var(--green);font-weight:800}.bad{color:#e06a85;text-decoration:line-through;font-weight:700}
+  .type{text-align:center;background:color-mix(in srgb,var(--c) 14%,#fff)}
+  .type .big{font-size:2.2rem}
+  .type h3{font-size:1.2rem}
+  .type .hint{display:none}
+  .type .ex{background:#fff}
+
+  /* Activities */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+  .tab{background:#fff;border:0;color:var(--ink);padding:12px 20px;border-radius:999px;font-weight:800;font-size:1rem;box-shadow:var(--shadow)}
+  .tab.active{background:var(--lav);color:#fff}
+  .activity{display:none}.activity.show{display:block}
+  .game{max-width:760px;margin:0 auto}
+  .game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;flex-wrap:wrap}
+  .progress{flex:1;height:14px;background:var(--lav-s);border-radius:99px;overflow:hidden;min-width:140px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));width:0;transition:width .4s;border-radius:99px}
+  .counter{font-weight:800;color:var(--muted)}
+  .hint{color:var(--muted);font-size:.98rem}
+  .slot{min-height:70px;border:3px dashed #e5ddf5;border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fcfbff;margin:12px 0}
+  .slot:empty::before{content:"Tap the words ✨";color:#bdb6d3;font-weight:700}
+  .bank{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .word{background:#fff;border:2px solid #ece7f7;border-bottom-width:5px;padding:9px 16px;border-radius:16px;font-weight:800;font-size:1.1rem;color:var(--ink)}
+  .word:hover{border-color:var(--lav);transform:translateY(-2px)}
+  .slot .word{background:var(--lav-s);border-color:var(--lav)}
+  .feedback{margin-top:14px;padding:12px 18px;border-radius:18px;font-weight:800;display:none}
+  .feedback.ok{display:block;background:var(--mint-s);color:#1d7f63}
+  .feedback.no{display:block;background:var(--pink-s);color:#c14a68}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .wrong-sent{font-size:1.35rem;font-weight:800;background:var(--pink-s);padding:16px 18px;border-radius:20px;margin:12px 0}
+  input.text,textarea{width:100%;font:inherit;font-size:1.15rem;padding:14px 18px;border-radius:20px;border:3px solid #ece7f7;outline:none;background:#fff}
+  input.text:focus,textarea:focus{border-color:var(--lav)}
+  textarea{min-height:110px;resize:vertical}
+  .sort-sent{font-family:'Fredoka';font-size:1.6rem;font-weight:600;text-align:center;padding:26px;background:var(--sky-s);border-radius:22px;margin:12px 0}
+  .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .choice{background:#fff;border:3px solid color-mix(in srgb,var(--c) 45%,#fff);color:var(--ink);border-radius:20px;padding:14px;font-weight:800;font-size:1.05rem;display:flex;gap:8px;align-items:center;justify-content:center;transition:.15s}
+  .choice:hover{background:color-mix(in srgb,var(--c) 15%,#fff);transform:translateY(-2px)}
+  .done-box{text-align:center;padding:26px}
+  .done-box .big{font-size:4rem}
+
+  /* Lab */
+  .lab{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .spark{display:flex;align-items:center;gap:12px;background:var(--peach-s);border-radius:20px;padding:12px 14px;margin-bottom:14px}
+  .spark .emo{font-size:2.4rem}
+  .spark b{display:block;font-size:.78rem;color:#c27a2c;text-transform:uppercase}
+  .reports{display:grid;gap:10px}
+  .report{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;opacity:0;transform:scale(.95);transition:.3s}
+  .report.in{opacity:1;transform:none}
+  .report .avatar{width:46px;height:46px;font-size:1.5rem;margin:0;flex:none}
+  .report h4{margin:0;font-size:1rem}
+  .report p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+  .status{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;font-family:'Nunito'}
+  .s-ok{background:var(--mint-s);color:#1d7f63}.s-tip{background:var(--gold-soft);color:#8a6416}.s-fix{background:var(--pink-s);color:#c14a68}
+  .final{background:var(--lav);color:#fff;border-radius:22px;padding:14px 18px;display:none;font-weight:700}
+  .final.show{display:block}
+  .final b{color:#fff3c4}
+  .thinking{display:none;align-items:center;gap:10px;color:var(--muted);font-weight:800}
+  .thinking.show{display:flex}
+  .dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin:0 2px;animation:b 1s infinite}
+  .dots span:nth-child(2){animation-delay:.15s;background:var(--gold)}.dots span:nth-child(3){animation-delay:.3s;background:var(--mint)}
+  @keyframes b{50%{transform:translateY(-6px)}}
+  .mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:12px}
+  .pill{padding:3px 10px;border-radius:99px;font-weight:800;font-size:.78rem}
+  .pill.off{background:var(--lav-s);color:var(--lav)}.pill.on{background:var(--mint-s);color:#1d7f63}
+  .linkbtn{background:none;border:0;color:var(--lav);font-weight:800;text-decoration:underline;padding:0}
+
+  .modal{position:fixed;inset:0;background:rgba(58,53,80,.45);display:none;place-items:center;z-index:100;padding:20px}
+  .modal.show{display:grid}
+  .modal .card{max-width:460px;width:100%}
+
+  footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700}
+  footer img{height:46px;display:block;margin:0 auto 8px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+
+  @media (max-width:900px){
+    .lab{grid-template-columns:1fr}.g5{grid-template-columns:repeat(3,1fr)}
+    .g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
+    nav.links{display:none;position:absolute;top:86px;left:12px;right:12px;background:#fff;border-radius:24px;box-shadow:var(--shadow);flex-direction:column;padding:12px}
+    nav.links.open{display:flex}
+    .menu-btn{display:block}
+  }
+  @media (max-width:560px){.g5,.choices{grid-template-columns:1fr 1fr}.stars{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#home" data-go="home"><img src="assets/logo-dark.webp" alt="NCON Training & Education logo"></a>
+    <nav class="links" id="links">
+      <a href="#home" data-go="home">🏠 Home</a>
+      <a href="#learn" data-go="learn">📘 Learn</a>
+      <a href="#activities" data-go="activities">🎮 Play</a>
+      <a href="#lab" data-go="lab">🤖 AI Lab</a>
+    </nav>
+    <div class="stars" title="Your stars">⭐ <span id="starCount">0</span></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="page-home">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">✨ Powered by AI agents</span>
+      <h1>Let's write <em>great</em><br>sentences! ✏️</h1>
+      <p class="lead">Learn, play and get help from 4 friendly AI agents.</p>
+      <div class="sentence">
+        <span class="chip c-who">My cat</span><span class="chip c-do">loves</span><span class="chip c-what">pizza</span><span class="chip c-end">!</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-gold" href="#activities" data-go="activities">🎮 Let's play</a>
+        <a class="btn btn-soft" href="#learn" data-go="learn">📘 Learn first</a>
+      </div>
+    </div>
+  </div>
+  <section style="padding-top:20px">
+    <div class="wrap center">
+      <h2 class="title">Meet the Squad 🤖</h2>
+      <div class="grid g4" style="margin-top:22px" id="agentCards"></div>
+    </div>
+  </section>
+</div>
+
+<!-- LEARN -->
+<div class="page" id="page-learn">
+  <section>
+    <div class="wrap center">
+      <span class="eyebrow">📘 Lesson</span>
+      <h2 class="title">The sentence recipe 🍰</h2>
+      <div class="sentence">
+        <span class="chip c-who">Who?</span><span class="chip c-do">Does what?</span><span class="chip c-end">. ? !</span>
+      </div>
+      <p class="hint">Example: <strong>Sara reads.</strong> — add more: <strong>Sara reads a book at night.</strong></p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap center">
+      <h2 class="title">5 golden rules ✋</h2>
+      <div class="grid g5 steps" style="margin-top:22px" id="rules"></div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap center">
+      <h2 class="title">4 kinds of sentences</h2>
+      <div class="grid g4" style="margin-top:22px" id="types"></div>
+      <div class="btns" style="margin-top:30px"><a class="btn btn-gold" href="#activities" data-go="activities">Practice now 🎮</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="page" id="page-activities">
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <h2 class="title">Play & practice 🎮</h2>
+        <p class="lead">Every right answer = ⭐</p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-act="shuffle">🧩 Word Shuffle</button>
+        <button class="tab" data-act="fix">🕵️ Fix It</button>
+        <button class="tab" data-act="sort">🗂️ Sorter</button>
+        <button class="tab" data-act="verb">⚡ Pick the Verb</button>
+      </div>
+
+      <div class="activity show" id="act-shuffle">
+        <div class="card game">
+          <div class="game-top"><h3 style="margin:0">🧩 Word Shuffle</h3><div class="progress"><i id="shP"></i></div><span class="counter" id="shC"></span></div>
+          <p class="hint">Put the words in the right order.</p>
+          <div class="slot" id="shSlot"></div>
+          <div class="bank" id="shBank"></div>
+          <div class="row"><button class="btn btn-navy" id="shCheck">Check ✓</button><button class="btn btn-soft" id="shReset">Reset ↺</button><button class="btn btn-gold" id="shNext" style="display:none">Next →</button></div>
+          <div class="feedback" id="shFb"></div>
+        </div>
+      </div>
+
+      <div class="activity" id="act-fix">
+        <div class="card game">
+          <div class="game-top"><h3 style="margin:0">🕵️ Fix It</h3><div class="progress"><i id="fxP"></i></div><span class="counter" id="fxC"></span></div>
+          <p class="hint">Find the mistakes and write it correctly.</p>
+          <div class="wrong-sent" id="fxSent"></div>
+          <input class="text" id="fxIn" placeholder="Type the correct sentence…" autocomplete="off">
+          <div class="row"><button class="btn btn-navy" id="fxCheck">Check ✓</button><button class="btn btn-soft" id="fxHint">💡 Hint</button><button class="btn btn-gold" id="fxNext" style="display:none">Next →</button></div>
+          <div class="feedback" id="fxFb"></div>
+        </div>
+      </div>
+
+      <div class="activity" id="act-sort">
+        <div class="card game">
+          <div class="game-top"><h3 style="margin:0">🗂️ Sorter</h3><div class="progress"><i id="soP"></i></div><span class="counter" id="soC"></span></div>
+          <p class="hint">What kind of sentence is it?</p>
+          <div class="sort-sent" id="soSent"></div>
+          <div class="choices" id="soChoices"></div>
+          <div class="feedback" id="soFb"></div>
+        </div>
+      </div>
+
+      <div class="activity" id="act-verb">
+        <div class="card game">
+          <div class="game-top"><h3 style="margin:0">⚡ Pick the Verb</h3><div class="progress"><i id="vbP"></i></div><span class="counter" id="vbC"></span></div>
+          <p class="hint">Choose the right verb.</p>
+          <div class="sort-sent" id="vbSent"></div>
+          <div class="choices" id="vbChoices"></div>
+          <div class="feedback" id="vbFb"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LAB -->
+<div class="page" id="page-lab">
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <h2 class="title">AI Lab 🤖</h2>
+        <p class="lead">Write a sentence. The Squad will check it!</p>
+      </div>
+      <div class="lab" style="margin-top:26px">
+        <div class="card">
+          <div class="spark">
+            <div class="emo" id="sparkEmo">🐘</div>
+            <div><b>Idea</b><span id="sparkText">Write a sentence about an elephant.</span></div>
+            <button class="btn btn-soft" style="margin-left:auto;padding:10px 14px" id="sparkNew" title="New idea">🎲</button>
+          </div>
+          <textarea id="labIn" placeholder="Write your sentence here…"></textarea>
+          <div class="row">
+            <button class="btn btn-gold" id="labGo">🤖 Check it</button>
+            <button class="btn btn-soft" id="labClear">Clear</button>
+          </div>
+          <div class="mode">
+            <span class="pill off" id="modePill">Built-in agents</span>
+            <button class="linkbtn" id="openKey">Connect Claude</button>
+          </div>
+        </div>
+        <div>
+          <div class="thinking" id="thinking"><span class="dots"><span></span><span></span><span></span></span> Checking…</div>
+          <div class="reports" id="reports">
+            <div class="card center hint">Your results will show here 👀</div>
+          </div>
+          <div class="final" id="final" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="modal" id="keyModal">
+  <div class="card">
+    <h3>🔌 Connect Claude (optional)</h3>
+    <p class="hint">The agents work without this. For smarter feedback, a teacher can paste an Anthropic API key. It stays in this browser only.</p>
+    <input class="text" id="keyIn" type="password" placeholder="sk-ant-…" autocomplete="off">
+    <div class="row"><button class="btn btn-navy" id="keySave">Save</button><button class="btn btn-soft" id="keyRemove">Remove</button><button class="btn btn-soft" id="keyClose">Close</button></div>
+  </div>
+</div>
+
+<footer>
+  <img src="assets/logo-dark.webp" alt="NCON Training & Education logo">
+  Sentence Squad 💛
+</footer>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* ================= Data ================= */
+const AGENTS = [
+  {id:'cap', name:'Captain Capital', role:'Capital letters', emo:'🦸', c:'var(--sky)', desc:'Checks capital letters.'},
+  {id:'verb', name:'Verb Detective', role:'Action words', emo:'🔍', c:'var(--coral)', desc:'Finds the verb.'},
+  {id:'punc', name:'Punctuation Pal', role:'End marks', emo:'🎯', c:'var(--purple)', desc:'Checks . ? and !'},
+  {id:'spark', name:'Story Spark', role:'Ideas & style', emo:'✨', c:'var(--teal)', desc:'Makes it more fun.'}
+];
+
+const RULES = [
+  {t:'Capital letter', d:'', bad:'the sun is hot.', good:'The sun is hot.'},
+  {t:'Who / what', d:'', bad:'Plays football.', good:'Omar plays football.'},
+  {t:'A verb', d:'', bad:'My sister the piano.', good:'My sister plays the piano.'},
+  {t:'Complete idea', d:'', bad:'Because it rained.', good:'We stayed home because it rained.'},
+  {t:'End mark', d:'', bad:'I love apples', good:'I love apples.'}
+];
+
+const TYPES = [
+  {n:'Statement', e:'.', emo:'💬', c:'var(--sky)', d:'Tells a fact or an idea.', x:'The bus is yellow.'},
+  {n:'Question', e:'?', emo:'❓', c:'var(--purple)', d:'Asks something.', x:'Where is my bag?'},
+  {n:'Exclamation', e:'!', emo:'😲', c:'var(--coral)', d:'Shows strong feeling.', x:'What a great goal!'},
+  {n:'Command', e:'. or !', emo:'👉', c:'var(--teal)', d:'Tells someone to do something.', x:'Close the door.'}
+];
+
+const SHUFFLE = [
+  'The cat sleeps on the sofa.',
+  'My brother plays football every Friday.',
+  'We are going to the beach today.',
+  'Can you help me with my homework?',
+  'The little bird sang a happy song.',
+  'I drink milk in the morning.',
+  'What a beautiful day it is!',
+  'Sara reads a new book every week.'
+];
+
+const FIX = [
+  {w:'the dog is very happy', a:['The dog is very happy.','The dog is very happy!'], h:'Capital letter at the start, and an end mark.'},
+  {w:'where do you live.', a:['Where do you live?'], h:'This sentence is asking something…'},
+  {w:'my friend and i went to the park.', a:['My friend and I went to the park.'], h:'Look at the first word and the word "i".'},
+  {w:'She play tennis every day.', a:['She plays tennis every day.'], h:'With "she", the verb needs an -s.'},
+  {w:'we was late for school.', a:['We were late for school.'], h:'With "we", use "were", not "was". And check the first letter!'},
+  {w:'what a big cake', a:['What a big cake!'], h:'This one shows strong feeling!'},
+  {w:'Yesterday I go to the market.', a:['Yesterday I went to the market.'], h:'"Yesterday" means the past. What is the past of "go"?'}
+];
+
+const SORT = [
+  {s:'The sky is blue.', a:'Statement'},
+  {s:'Do you like pizza?', a:'Question'},
+  {s:'Wow, that is amazing!', a:'Exclamation'},
+  {s:'Please sit down.', a:'Command'},
+  {s:'How old are you?', a:'Question'},
+  {s:'My school has a big library.', a:'Statement'},
+  {s:'Wash your hands before lunch.', a:'Command'},
+  {s:'I can’t believe we won!', a:'Exclamation'}
+];
+
+const VERBS = [
+  {s:'The baby ___ every night.', o:['cries','cry','crying','cried to'], a:'cries'},
+  {s:'They ___ to music after school.', o:['listens','listen','listening','is listen'], a:'listen'},
+  {s:'Last summer, we ___ to Egypt.', o:['go','goes','went','going'], a:'went'},
+  {s:'My mother ___ a doctor.', o:['are','am','is','be'], a:'is'},
+  {s:'Look! The children ___ in the rain.', o:['are playing','plays','is play','played'], a:'are playing'},
+  {s:'Tomorrow I ___ visit my grandma.', o:['will','was','did','am'], a:'will'}
+];
+
+const SPARKS = [
+  ['🐘','an elephant'],['🚀','a rocket trip to the moon'],['🍕','your favourite food'],['🏖️','a day at the beach'],
+  ['🐶','a funny puppy'],['⚽','a football match'],['🌧️','a rainy day'],['🎂','a birthday party'],
+  ['🦁','a brave lion'],['🏫','your school'],['🌙','something you see at night'],['🚲','riding a bike']
+];
+
+/* ================= Helpers ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+
+let stars = +localStorage.getItem('ss_stars') || 0;
+function addStar(n=1){ stars+=n; localStorage.setItem('ss_stars',stars); $('#starCount').textContent=stars; }
+$('#starCount').textContent = stars;
+
+/* ================= Router ================= */
+function go(page){
+  if(!['home','learn','activities','lab'].includes(page)) page='home';
+  $$('.page').forEach(p=>p.classList.toggle('show', p.id==='page-'+page));
+  $$('nav.links a').forEach(a=>a.classList.toggle('active', a.dataset.go===page));
+  $('#links').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+window.addEventListener('hashchange', ()=>go(location.hash.slice(1)));
+$('#menuBtn').onclick = () => $('#links').classList.toggle('open');
+
+/* ================= Render static ================= */
+$('#agentCards').innerHTML = AGENTS.map(a=>`
+  <div class="card agent" style="--c:${a.c}"><div class="avatar">${a.emo}</div><h3>${a.name}</h3><div class="role">${a.role}</div><p>${a.desc}</p></div>`).join('');
+$('#rules').innerHTML = RULES.map((r,i)=>`
+  <div class="card"><div class="num" style="--c:${['var(--sky)','var(--pink)','var(--lav)','var(--mint)','var(--gold)'][i]}">${i+1}</div><h3>${r.t}</h3><p class="hint">${r.d}</p>
+  <div class="ex"><span class="bad">${r.bad}</span><br><span class="good">✓ ${r.good}</span></div></div>`).join('');
+$('#types').innerHTML = TYPES.map(t=>`
+  <div class="card type" style="--c:${t.c}"><div class="big">${t.emo}</div><h3>${t.n} <span style="color:${t.c}">${t.e}</span></h3><p class="hint" style="margin:0">${t.d}</p><div class="ex">${t.x}</div></div>`).join('');
+
+/* ================= Activity tabs ================= */
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('active',x===t));
+  $$('.activity').forEach(a=>a.classList.toggle('show',a.id==='act-'+t.dataset.act));
+});
+function fb(el, ok, html){ el.className='feedback '+(ok?'ok':'no'); el.innerHTML=html; }
+function progress(p,c,i,n){ $(p).style.width=(i/n*100)+'%'; $(c).textContent=`${Math.min(i+1,n)} / ${n}`; }
+function finish(card, name, restart){
+  card.innerHTML = `<div class="done-box"><div class="big">🏆</div><h3>You finished ${name}!</h3><p class="hint">Amazing work. Your stars are saved at the top.</p><button class="btn btn-gold">Play again ↺</button></div>`;
+  card.querySelector('button').onclick = restart;
+  confetti();
+}
+
+/* ---- Word Shuffle ---- */
+const shCard = $('#act-shuffle .game'), shHTML = shCard.innerHTML;
+let sh = {i:0, list:[]};
+function shStart(){ shCard.innerHTML=shHTML; bindShuffle(); sh={i:0,list:shuffle(SHUFFLE)}; shLoad(); }
+function bindShuffle(){
+  $('#shCheck').onclick=shCheck; $('#shReset').onclick=shLoad;
+  $('#shNext').onclick=()=>{ sh.i++; sh.i>=sh.list.length ? finish(shCard,'Word Shuffle',shStart) : shLoad(); };
+}
+function shLoad(){
+  const s = sh.list[sh.i];
+  const words = s.split(' ');
+  let mixed; do { mixed = shuffle(words); } while (mixed.join(' ')===s && words.length>1);
+  $('#shSlot').innerHTML=''; $('#shBank').innerHTML='';
+  mixed.forEach(w=>{ const b=document.createElement('button'); b.className='word'; b.textContent=w;
+    b.onclick=()=>{ (b.parentElement.id==='shBank'?$('#shSlot'):$('#shBank')).appendChild(b); }; $('#shBank').appendChild(b); });
+  $('#shFb').className='feedback'; $('#shNext').style.display='none'; $('#shCheck').style.display='';
+  progress('#shP','#shC',sh.i,sh.list.length);
+}
+function shCheck(){
+  const built = $$('#shSlot .word').map(b=>b.textContent).join(' ');
+  const target = sh.list[sh.i];
+  if(!built){ return fb($('#shFb'),false,'Tap some words first! 🙂'); }
+  if(built===target){ fb($('#shFb'),true,'🎉 Perfect sentence! +1 ⭐'); addStar(); $('#shNext').style.display=''; $('#shCheck').style.display='none'; miniBurst(); }
+  else if($('#shBank').children.length){ fb($('#shFb'),false,'Keep going — you still have words left to use.'); }
+  else {
+    const first = $('#shSlot .word');
+    const tip = first && first.textContent[0]!==first.textContent[0].toUpperCase() ? ' Tip: the first word needs a capital letter.' : ' Tip: find WHO first, then the ACTION.';
+    fb($('#shFb'),false,'Not quite — try a different order.'+tip);
+  }
+}
+
+/* ---- Fix It ---- */
+const fxCard = $('#act-fix .game'), fxHTML = fxCard.innerHTML;
+let fx = {i:0,list:[],tries:0};
+function fxStart(){ fxCard.innerHTML=fxHTML; fx={i:0,list:shuffle(FIX),tries:0};
+  $('#fxCheck').onclick=fxCheck; $('#fxIn').onkeydown=e=>{if(e.key==='Enter')fxCheck();};
+  $('#fxHint').onclick=()=>fb($('#fxFb'),false,'💡 '+fx.list[fx.i].h);
+  $('#fxNext').onclick=()=>{ fx.i++; fx.i>=fx.list.length ? finish(fxCard,'Fix-It Detective',fxStart) : fxLoad(); };
+  fxLoad(); }
+function fxLoad(){ const q=fx.list[fx.i]; fx.tries=0; $('#fxSent').textContent='❌ '+q.w; $('#fxIn').value=''; $('#fxIn').disabled=false;
+  $('#fxFb').className='feedback'; $('#fxNext').style.display='none'; $('#fxCheck').style.display=''; progress('#fxP','#fxC',fx.i,fx.list.length); }
+function fxCheck(){
+  const q=fx.list[fx.i], v=norm($('#fxIn').value);
+  if(!v) return fb($('#fxFb'),false,'Type your fixed sentence first.');
+  if(q.a.map(norm).includes(v)){ fb($('#fxFb'),true,'🕵️ Case solved! +1 ⭐'); addStar(); done(); return; }
+  fx.tries++;
+  const issues = quickIssues(v);
+  if(fx.tries>=3){ fb($('#fxFb'),false,`The answer is: <strong>${esc(q.a[0])}</strong>`); done(); return; }
+  fb($('#fxFb'),false,'Almost! '+(issues[0]||q.h));
+  function done(){ $('#fxNext').style.display=''; $('#fxCheck').style.display='none'; $('#fxIn').disabled=true; if(q.a.map(norm).includes(v)) miniBurst(); }
+}
+function quickIssues(s){ const out=[]; if(!/^[A-Z]/.test(s)) out.push('Start with a capital letter.'); if(/(^|\s)i(\s|$|[.,!?])/.test(s)) out.push('"I" should be a capital letter.'); if(!/[.!?]$/.test(s)) out.push('Remember the end mark (. ? !).'); return out; }
+
+/* ---- Sort ---- */
+const soCard = $('#act-sort .game'), soHTML = soCard.innerHTML;
+let so={i:0,list:[],locked:false};
+function soStart(){ soCard.innerHTML=soHTML; so={i:0,list:shuffle(SORT),locked:false};
+  $('#soChoices').innerHTML = TYPES.map(t=>`<button class="choice" style="--c:${t.c}" data-v="${t.n}">${t.emo} ${t.n}</button>`).join('');
+  $$('#soChoices .choice').forEach(b=>b.onclick=()=>soAnswer(b.dataset.v)); soLoad(); }
+function soLoad(){ so.locked=false; $('#soSent').textContent=so.list[so.i].s; $('#soFb').className='feedback'; progress('#soP','#soC',so.i,so.list.length); }
+function soAnswer(v){
+  if(so.locked) return; const q=so.list[so.i];
+  if(v===q.a){ so.locked=true; fb($('#soFb'),true,`✅ Yes! It's ${/^[AEIOU]/.test(v)?'an':'a'} <strong>${v}</strong>. +1 ⭐`); addStar(); miniBurst();
+    setTimeout(()=>{ so.i++; so.i>=so.list.length ? finish(soCard,'Sentence Sorter',soStart) : soLoad(); },1200); }
+  else fb($('#soFb'),false, `Hmm, not ${v}. ${TYPES.find(t=>t.n===q.a).d.replace('.','')} — look at the end mark!`);
+}
+
+/* ---- Verb ---- */
+const vbCard = $('#act-verb .game'), vbHTML = vbCard.innerHTML;
+let vb={i:0,list:[],locked:false};
+function vbStart(){ vbCard.innerHTML=vbHTML; vb={i:0,list:shuffle(VERBS),locked:false}; vbLoad(); }
+function vbLoad(){ const q=vb.list[vb.i]; vb.locked=false;
+  $('#vbSent').innerHTML=esc(q.s).replace('___','<span style="color:var(--coral)">_____</span>');
+  const cols=['var(--sky)','var(--coral)','var(--purple)','var(--teal)'];
+  $('#vbChoices').innerHTML = shuffle(q.o).map((o,i)=>`<button class="choice" style="--c:${cols[i]}">${esc(o)}</button>`).join('');
+  $$('#vbChoices .choice').forEach(b=>b.onclick=()=>vbAnswer(b.textContent, b));
+  $('#vbFb').className='feedback'; progress('#vbP','#vbC',vb.i,vb.list.length); }
+function vbAnswer(v,b){
+  if(vb.locked) return; const q=vb.list[vb.i];
+  if(v===q.a){ vb.locked=true; $('#vbSent').innerHTML=esc(q.s).replace('___',`<span style="color:var(--green)">${esc(q.a)}</span>`);
+    fb($('#vbFb'),true,'⚡ Correct verb! +1 ⭐'); addStar(); miniBurst();
+    setTimeout(()=>{ vb.i++; vb.i>=vb.list.length ? finish(vbCard,'Pick the Verb',vbStart) : vbLoad(); },1300); }
+  else { b.style.opacity=.4; fb($('#vbFb'),false,`“${esc(v)}” doesn't fit here. Try again!`); }
+}
+
+/* ================= AI Agents Lab ================= */
+const VERB_LIST = ('be am is are was were been being have has had do does did go goes went gone come came make made take took see saw seen eat ate drink drank run ran walk play read write wrote written sing sang dance swim swam jump fly flew sleep slept like love want need think thought know knew say said tell told give gave get got find found feel felt help look looks watch listen learn study work open close cook clean draw drew paint build built buy bought sell sold bring brought catch caught chase climb cry laugh smile talk speak spoke live stay sit sat stand stood ride rode drive drove visit wash wear wore win won lose lost keep kept start stop try use call ask answer carry move push pull throw threw kick hit grow grew fall fell hold held hear heard leave left meet met pay paid put send sent show shine shone splash splashed roar roared bark barked fix kick shout jumped happened travel travelled finish begin began become became turn will would can could should must may might shall enjoy hate hope wish wait rain rains snow snows').split(' ');
+const VSET = new Set(VERB_LIST);
+const QWORDS = ['who','what','where','when','why','how','which','whose','do','does','did','is','are','am','was','were','can','could','will','would','should','have','has','may','shall'];
+
+function isVerb(w){
+  w=w.toLowerCase().replace(/[^a-z']/g,'');
+  if(!w) return false;
+  if(VSET.has(w)) return true;
+  if(/n't$/.test(w)) return true;
+  for(const suf of ['ing','ed','es','s','d']){
+    if(w.endsWith(suf)){ const base=w.slice(0,-suf.length);
+      if(VSET.has(base) || VSET.has(base+'e') || (suf==='ed' && VSET.has(base.slice(0,-1))) || (suf==='ing' && (VSET.has(base.slice(0,-1))||VSET.has(base+'e'))) || (suf==='es'&&VSET.has(base.replace(/i$/,'y')))) return true; }
+  }
+  return false;
+}
+
+function localAgents(raw){
+  const s = raw.trim().replace(/\s+/g,' ');
+  const words = s.split(' ').filter(Boolean);
+  const r = {};
+  // Captain Capital
+  const lowerI = /(^|\s)i(?=\s|$|[.,!?'])/.test(s);
+  if(!/^[A-Z]/.test(s)) r.cap={st:'fix', t:`Your first word “${esc(words[0])}” needs a capital letter: “${esc(words[0][0].toUpperCase()+words[0].slice(1))}”.`+(lowerI?' Also, “i” should always be “I”.':'')};
+  else if(lowerI) r.cap={st:'fix', t:'When you talk about yourself, “i” must always be a capital “I”.'};
+  else r.cap={st:'ok', t:`Great! “${esc(words[0])}” starts with a capital letter.`};
+
+  // Verb detective
+  const found = words.filter(isVerb).map(w=>w.replace(/[^A-Za-z']/g,''));
+  const w0=(words[0]||'').toLowerCase(), w1=(words[1]||'').toLowerCase().replace(/[^a-z]/g,'');
+  const modals=['will','would','can','could','should','must','may','might','shall','did','was','had'];
+  if(['he','she','it'].includes(w0) && VSET.has(w1) && !/s$/.test(w1) && !modals.includes(w1))
+    r.verb={st:'fix', t:`With “${esc(words[0])}”, the verb needs an <strong>-s</strong>: try “${esc(words[0])} ${esc(w1.replace(/(ch|sh|x|o)$/,'$1e').replace(/([^aeiou])y$/,'$1ie'))}s”.`};
+  else if(found.length) r.verb={st:'ok', t:`I found the action/being word${found.length>1?'s':''}: <strong>${[...new Set(found)].slice(0,3).map(esc).join(', ')}</strong>. Every sentence needs one — nice!`};
+  else r.verb={st:'tip', t:'I can\'t find a verb (action word). Does your sentence say what someone <em>does</em> or <em>is</em>? Try adding one like “runs”, “is” or “likes”.'};
+
+  // Punctuation Pal
+  const first = (words[0]||'').toLowerCase().replace(/[^a-z]/g,'');
+  const isQ = QWORDS.includes(first);
+  const end = s.slice(-1);
+  if(!/[.!?]/.test(end)) r.punc={st:'fix', t: isQ ? 'This looks like a question — finish it with a question mark <strong>?</strong>' : 'Don’t forget the end mark! Add a full stop <strong>.</strong> (or <strong>!</strong> for strong feeling).'};
+  else if(isQ && end!=='?' && !/^(what|how) (a|an)\b/i.test(s)) r.punc={st:'tip', t:`Your sentence starts with “${esc(words[0])}”, so it may be a question. Should it end with <strong>?</strong>`};
+  else if(end==='?' && !isQ) r.punc={st:'tip', t:'You used a question mark — make sure your sentence is really asking something.'};
+  else r.punc={st:'ok', t:`Nice end mark “${esc(end)}” — your sentence is ${end==='?'?'a question':end==='!'?'an exclamation':'a statement'}.`};
+
+  // Story Spark
+  const lowerWords = words.map(w=>w.toLowerCase().replace(/[^a-z']/g,''));
+  const repeat = lowerWords.find((w,i)=>w && w===lowerWords[i-1]);
+  const hasWhere = /\b(in|at|on|to|under|near|behind|inside|outside|into)\b/i.test(s);
+  const hasWhen = /\b(today|yesterday|tomorrow|morning|night|evening|afternoon|always|every|now|later|after|before|when|week|day)\b/i.test(s);
+  if(repeat) r.spark={st:'fix', t:`Oops — the word “${esc(repeat)}” is written twice in a row.`};
+  else if(words.length<3) r.spark={st:'tip', t:'Short and sweet! Can you add more? Try telling <em>what</em>, <em>where</em> or <em>when</em>.'};
+  else if(words.length>25) r.spark={st:'tip', t:'That\'s a long one! Maybe split it into two sentences so it\'s easier to read.'};
+  else if(!hasWhere && !hasWhen) r.spark={st:'tip', t:'Good idea! To make it more exciting, add <strong>where</strong> (in the park…) or <strong>when</strong> (this morning…).'};
+  else if(!/\b(big|small|little|happy|sad|funny|beautiful|fast|slow|red|blue|green|yellow|huge|tiny|brave|loud|quiet|new|old|tall|fluffy|shiny|delicious|cold|hot|kind|clever)\b/i.test(s)) r.spark={st:'tip', t:'Great details! Add a describing word (like <em>fluffy</em>, <em>huge</em> or <em>shiny</em>) to paint a picture.'};
+  else r.spark={st:'ok', t:'Wow — clear, detailed and colourful. That is a super sentence! 🌟'};
+
+  // Fixed version
+  let fixed = s.replace(/(^|\s)i(?=\s|$|[.,!?'])/g,'$1I');
+  fixed = fixed[0].toUpperCase()+fixed.slice(1);
+  if(!/[.!?]$/.test(fixed)) fixed += isQ ? '?' : '.';
+  else if(isQ && fixed.endsWith('.') && !/^(what|how) (a|an)\b/i.test(fixed)) fixed = fixed.slice(0,-1)+'?';
+  const score = Object.values(r).filter(x=>x.st==='ok').length;
+  return {r, fixed, changed: fixed!==s, score};
+}
+
+async function claudeAgents(text, key){
+  const schema = {
+    type:'object', additionalProperties:false,
+    properties:{
+      cap:{type:'object',additionalProperties:false,properties:{st:{type:'string',enum:['ok','tip','fix']},t:{type:'string'}},required:['st','t']},
+      verb:{type:'object',additionalProperties:false,properties:{st:{type:'string',enum:['ok','tip','fix']},t:{type:'string'}},required:['st','t']},
+      punc:{type:'object',additionalProperties:false,properties:{st:{type:'string',enum:['ok','tip','fix']},t:{type:'string'}},required:['st','t']},
+      spark:{type:'object',additionalProperties:false,properties:{st:{type:'string',enum:['ok','tip','fix']},t:{type:'string'}},required:['st','t']},
+      fixed:{type:'string'}, upgrade:{type:'string'}
+    },
+    required:['cap','verb','punc','spark','fixed','upgrade']
+  };
+  const system = `You are the "Sentence Squad", four friendly AI agents who teach young English learners how to write good sentences. Review the learner's sentence. Each agent writes ONE or TWO short, kind, simple sentences (CEFR A2 level English) about its own job only:
+- cap (Captain Capital): capital letters, including "I" and names.
+- verb (Verb Detective): finds the verb(s) and checks verb form / tense / subject-verb agreement.
+- punc (Punctuation Pal): end mark and commas; says what kind of sentence it is.
+- spark (Story Spark): completeness, word choice, and one idea to make it more interesting.
+"st" is "ok" if fine, "tip" for a suggestion, "fix" for an error. "fixed" is the corrected sentence with minimal changes. "upgrade" is a richer, more interesting version of the same idea. If the input is not a sentence or is inappropriate, gently ask for a new sentence in each field. Never use harsh words.`;
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{
+      'content-type':'application/json',
+      'x-api-key':key,
+      'anthropic-version':'2023-06-01',
+      'anthropic-beta':'server-side-fallback-2026-07-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body: JSON.stringify({
+      model:'claude-opus-5-5',
+      max_tokens:4000,
+      output_config:{effort:'low', format:{type:'json_schema', schema}},
+      fallbacks:'default',
+      system,
+      messages:[{role:'user', content:`Learner's sentence: """${text}"""`}]
+    })
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data?.error?.message || ('HTTP '+res.status));
+  if(data.stop_reason==='refusal') throw new Error('The AI could not review this sentence. Please try a different one.');
+  const block = (data.content||[]).find(b=>b.type==='text');
+  if(!block) throw new Error('No reply from the AI.');
+  const j = JSON.parse(block.text);
+  return {r:{cap:j.cap,verb:j.verb,punc:j.punc,spark:j.spark}, fixed:j.fixed, upgrade:j.upgrade, changed: norm(j.fixed)!==norm(text), score:['cap','verb','punc','spark'].filter(k=>j[k].st==='ok').length};
+}
+
+function renderReports(out){
+  $('#reports').innerHTML = AGENTS.map(a=>{
+    const x = out.r[a.id];
+    const label = {ok:'Looks good',tip:'Tip',fix:'Fix this'}[x.st];
+    return `<div class="report" style="--c:${a.c}"><div class="avatar" style="--c:${a.c}">${a.emo}</div>
+      <div><h4>${a.name}<span class="status s-${x.st}">${label}</span></h4><p>${x.t}</p></div></div>`;
+  }).join('');
+  $$('.report').forEach((el,i)=>setTimeout(()=>el.classList.add('in'), 180*i));
+  const f = $('#final');
+  let html = out.changed ? `<div>✏️ <b>Corrected:</b> ${esc(out.fixed)}</div>` : `<div>🏅 <b>No mistakes found!</b></div>`;
+  if(out.upgrade) html += `<div style="margin-top:6px">🚀 <b>Upgrade idea:</b> ${esc(out.upgrade)}</div>`;
+  html += `<div style="margin-top:6px">Squad score: ${'⭐'.repeat(out.score)}${'☆'.repeat(4-out.score)}</div>`;
+  f.innerHTML = html;
+  setTimeout(()=>f.classList.add('show'), 180*4);
+  if(out.score===4){ addStar(2); setTimeout(confetti, 800); }
+  else if(out.score>=2) addStar(1);
+}
+
+async function askSquad(){
+  const text = $('#labIn').value.trim();
+  if(!text){ $('#labIn').focus(); return; }
+  $('#final').classList.remove('show'); $('#reports').innerHTML=''; $('#thinking').classList.add('show');
+  $('#labGo').disabled = true;
+  const key = localStorage.getItem('ss_key');
+  let out;
+  try{
+    if(key) out = await claudeAgents(text, key);
+    else { await new Promise(r=>setTimeout(r,900)); out = localAgents(text); }
+  }catch(err){
+    out = localAgents(text);
+    out.r.spark = {st:'tip', t:`(Claude is unavailable: ${esc(err.message)} — the built-in agents answered instead.)<br>`+out.r.spark.t};
+  }
+  $('#thinking').classList.remove('show'); $('#labGo').disabled=false;
+  renderReports(out);
+}
+$('#labGo').onclick = askSquad;
+$('#labIn').onkeydown = e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); askSquad(); } };
+$('#labClear').onclick = () => { $('#labIn').value=''; $('#final').classList.remove('show'); $('#reports').innerHTML='<div class="card center hint">Your results will show here 👀</div>'; };
+function newSpark(){ const [e,t]=SPARKS[Math.floor(Math.random()*SPARKS.length)]; $('#sparkEmo').textContent=e; $('#sparkText').textContent=`Write a sentence about ${t}.`; }
+$('#sparkNew').onclick = newSpark; newSpark();
+
+/* Key modal */
+function updateMode(){ const on=!!localStorage.getItem('ss_key'); $('#modePill').textContent= on?'Claude-powered agents':'Built-in agents'; $('#modePill').className='pill '+(on?'on':'off'); $('#openKey').textContent = on?'Change Claude settings':'Connect Claude for smarter feedback'; }
+$('#openKey').onclick=()=>{ $('#keyModal').classList.add('show'); $('#keyIn').value=''; };
+$('#keyClose').onclick=()=>$('#keyModal').classList.remove('show');
+$('#keySave').onclick=()=>{ const v=$('#keyIn').value.trim(); if(v){ localStorage.setItem('ss_key',v); } $('#keyModal').classList.remove('show'); updateMode(); };
+$('#keyRemove').onclick=()=>{ localStorage.removeItem('ss_key'); $('#keyModal').classList.remove('show'); updateMode(); };
+updateMode();
+
+/* ================= Confetti ================= */
+const cv=$('#confetti'), cx=cv.getContext('2d'); let parts=[], anim=null;
+function sizeCanvas(){ cv.width=innerWidth; cv.height=innerHeight; } sizeCanvas(); addEventListener('resize',sizeCanvas);
+function spawn(n, x, y, spread){
+  const cols=['#cb9b34','#ff6b6b','#22b8a8','#7b61ff','#3fa9f5','#ffd166'];
+  for(let i=0;i<n;i++) parts.push({x:x??Math.random()*cv.width, y:y??-20, vx:(Math.random()-.5)*spread, vy:y!=null?-Math.random()*9-3:Math.random()*3+2, s:Math.random()*8+5, c:cols[i%cols.length], r:Math.random()*6, vr:(Math.random()-.5)*.3, life:160});
+  if(!anim) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.18; p.r+=p.vr; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.globalAlpha=Math.max(0,Math.min(1,p.life/40)); cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); });
+  parts=parts.filter(p=>p.life>0 && p.y<cv.height+40);
+  anim = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+function confetti(){ spawn(160, null, null, 4); }
+function miniBurst(){ spawn(40, innerWidth/2, innerHeight/2, 12); }
+
+/* ================= Init ================= */
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>{ if(location.hash==='#'+a.dataset.go) go(a.dataset.go); }));
+shStart(); fxStart(); soStart(); vbStart();
+go(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>
